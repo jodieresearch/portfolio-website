@@ -24,19 +24,31 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check home folder
-        run: |
-          echo "Checking website files"
-          ls -la ./home
-          test -f ./home/index.html
-
-      - name: Configure Pages
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+
+      - name: Prepare website
+        run: |
+          mkdir -p _site
+
+          # Copy repository files and assets
+          tar --exclude='.git' \
+              --exclude='.github' \
+              --exclude='_site' \
+              -cf - . | tar -xf - -C _site
+
+          # Set home/index.html as the homepage
+          cp ./home/index.html ./_site/index.html
+
+          # Check required files
+          echo "Checking published website..."
+          ls -la ./_site
+          test -f ./_site/index.html
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./home
+          path: ./_site
 
   deploy:
     needs: build
