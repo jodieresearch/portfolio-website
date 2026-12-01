@@ -656,3 +656,8 @@
     margin-bottom: 1.2rem;
     line-height: 1.7;
 }
+.brand {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
