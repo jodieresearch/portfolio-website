@@ -31,3 +31,8 @@
 .pub-cta>p:not(.eyebrow){max-width:600px}
 .pub-cta .button{display:inline-block;margin-top:.6rem;padding:.85rem 1.3rem;background:var(--accent-color,#8a654d);color:var(--button-text,#fff);border-radius:var(--button-radius,999px);text-decoration:none;font-weight:700}
 @media(max-width:760px){.profile,.feature{grid-template-columns:1fr}.cards,.cards.three,.publications{grid-template-columns:1fr}.timeline article{grid-template-columns:1fr;gap:.4rem}.feature img{aspect-ratio:16/10}}
+.brand {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}

@@ -59,7 +59,7 @@ img {
 }
 
 .brand {
-  font-size: 1.15rem;
+  font-size: 1.5rem;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -915,3 +915,9 @@ h2 {
   border-radius: var(--card-radius, 12px);
 }
 
+.about-text p {
+    margin-bottom: 1.5rem;
+}
+.coaching-outcome h2 {
+    margin-bottom: 1.5rem;
+}
