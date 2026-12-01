@@ -1,4 +1,3 @@
-
 name: Deploy portfolio website
 
 on:
@@ -31,24 +30,25 @@ jobs:
         run: |
           mkdir -p _site
 
-          # Copy repository files and assets
-          tar --exclude='.git' \
-              --exclude='.github' \
-              --exclude='_site' \
-              -cf - . | tar -xf - -C _site
+          # Copy everything from the repository into the published folder
+          cp -a . _site/
 
-          # Set home/index.html as the homepage
-          cp ./home/index.html ./_site/index.html
+          # Remove GitHub workflow files and Git metadata
+          rm -rf _site/.git _site/.github _site/_site
 
-          # Check required files
-          echo "Checking published website..."
-          ls -la ./_site
-          test -f ./_site/index.html
+          # Make home/index.html the root homepage
+          cp _site/home/index.html _site/index.html
+
+          # Verify the homepage exists
+          test -f _site/index.html
+
+          echo "Website contents:"
+          find _site -maxdepth 3 -type f
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./_site
+          path: _site
 
   deploy:
     needs: build
