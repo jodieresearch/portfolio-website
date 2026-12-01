@@ -915,3 +915,7 @@ h2 {
   border-radius: var(--card-radius, 12px);
 }
 
+.about-text p {
+    margin-bottom: 1.5rem;
+}
+
